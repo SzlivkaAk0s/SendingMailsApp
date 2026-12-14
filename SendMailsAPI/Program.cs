@@ -1,5 +1,7 @@
 
 using Scalar.AspNetCore;
+using SendMailsAPI.Services;
+using SendMailsAPI.Services.Interfaces;
 
 namespace SendMailsAPI
 {
@@ -8,6 +10,8 @@ namespace SendMailsAPI
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+
+            builder.Services.AddScoped<ISend, Send>();
 
             // Add services to the container.
 

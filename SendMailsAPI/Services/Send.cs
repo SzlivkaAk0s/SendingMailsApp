@@ -28,8 +28,8 @@ namespace SendMailsAPI.Services
 
             using var smtp = new SmtpClient();
 
-            smtp.Connect(_configuration.GetSection("EmailSettings: EmailHost").Value!,587,SecureSocketOptions.StartTls);
-            smtp.Authenticate(_configuration.GetSection("EmailSettings: EmailUserName").Value!, _configuration.GetSection("EmailSettings: EmailPassword").Value!);
+            smtp.Connect(_configuration.GetSection("EmailSettings:EmailHost").Value!,587,SecureSocketOptions.StartTls);
+            smtp.Authenticate(_configuration.GetSection("EmailSettings:EmailUserName").Value!, _configuration.GetSection("EmailSettings:EmailPassword").Value!);
             smtp.Send(email);
 
             smtp.Disconnect(true);
